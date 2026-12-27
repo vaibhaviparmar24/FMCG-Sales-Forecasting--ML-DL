@@ -1,0 +1,7 @@
+PASS	Setup checks (libraries, PyTorch, LightGBM, checksums, smoke test)	
+PASS	Saved trained models load	LightGBM-median 144 trees; 199 PyTorch weight files and 20 LightGBM models load
+PASS	Saved forecasts and outputs	47 test-period forecast files complete; 15 validation forecast files; selection C4a (Phase 22) retained
+PASS	Notebooks	27 notebooks open, no stored error outputs
+PASS	Package file manifest	all 1,402 delivered project files are byte-identical to the build (CHECKSUMS.sha256)
+PASS	Dashboard (7 pages)	7 dashboard pages render without errors
+PASS	Unit tests	....................................                                     [100%]

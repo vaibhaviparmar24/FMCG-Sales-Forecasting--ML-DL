@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMCG Sales Forecasting – Start Here</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2330;--muted:#5b6475;--line:#dde2ea;--accent:#1f5fbf;--ok:#1b7f3b;--warn:#a15c00;--bad:#b42318;--code:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1c2027;--ink:#e6e9ef;--muted:#a3abb9;--line:#2f3540;--accent:#7fb0ff;--ok:#5cc583;--warn:#f0b357;--bad:#ff8a80;--code:#262b34}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:1.9rem;margin:.2em 0}
+h2{font-size:1.3rem;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.2em 0 .3em}
+.sub{color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:12px 14px 12px 56px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:30px}
+code,kbd{background:var(--code);padding:1px 6px;border-radius:5px;font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+.tablewrap{overflow-x:auto}
+.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.note{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.info{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>FMCG Sales Forecasting – Ready-To-Run Project</h1>
+<p class="sub">M.Tech AI &amp; Data Science · Manthan Kewlani · Phases 1–23 (final) · provided FMCG transactional dataset (origin unverified)</p>
+
+<div class="info"><b>In one sentence:</b> extract the ZIP to a short folder such as <code>C:\FMCG</code>, double-click <code>windows\1_setup.bat</code> once, then double-click <code>windows\2_run_dashboard.bat</code>. No Python installation, no internet and no typing of commands are needed.</div>
+
+<h2>1. What you need</h2>
+<div class="tablewrap"><table>
+<tr><th>Item</th><th>Requirement</th></tr>
+<tr><td>Operating system</td><td>Windows 10 or 11, <b>64-bit</b></td></tr>
+<tr><td>Memory / CPU / GPU</td><td>8 GB RAM, 2 CPU cores, <b>no GPU needed</b> (everything runs on the CPU, limited to 2 threads)</td></tr>
+<tr><td>Free disk space</td><td>About <b>6 GB</b> (about 3.4 GB for the extracted project plus room for the ZIP itself)</td></tr>
+<tr><td>Internet</td><td><b>Not needed.</b> Python 3.13 and all 166 libraries are already installed inside the folder <code>python\</code>. Internet is used only in the rare fallback cases described in section 6.</td></tr>
+<tr><td>Web browser</td><td>Any (Edge, Chrome, Firefox) – the dashboard and Jupyter open in it locally (<code>localhost</code>); nothing is sent online.</td></tr>
+<tr><td>Power BI Desktop</td><td>Optional – only if you want to build the Power BI report (section 5).</td></tr>
+</table></div>
+
+<h2>2. Install and run (double-click only)</h2>
+<ol class="steps">
+<li><b>Extract the ZIP.</b> Right-click <code>FMCG_Sales_Forecasting_Ready_To_Run.zip</code> → <b>Properties</b> → if you see an <b>Unblock</b> tick box, tick it and press OK (this prevents Windows warnings later). Then right-click → <b>Extract All…</b> and choose a <b>short</b> destination such as <code>C:\FMCG</code>. You get <code>C:\FMCG\fmcg_sales_forecasting\</code>.<br>
+<small>Do not run anything from inside the ZIP window without extracting. Short paths matter: some library files have long names and Windows limits paths to 260 characters. 7-Zip also works.</small></li>
+<li><b>Run setup once:</b> open <code>fmcg_sales_forecasting\windows\</code> and double-click <code>1_setup.bat</code>. It checks the bundled Python, all pinned libraries, PyTorch (CPU) and LightGBM, the saved models, the 14 raw-file checksums, and recomputes the C4a validation WAPE (0.4028) from the saved forecasts. Takes 1–5 minutes. At the end you see <span class="ok">SETUP COMPLETE</span>; details go to <code>setup_report.txt</code>.</li>
+<li><b>Open the dashboard:</b> double-click <code>2_run_dashboard.bat</code>. A black window starts the local server and your browser opens <code>http://localhost:8501</code> after about 15 seconds (if not, type that address in the browser). <b>Keep the black window open</b>; close it to stop the dashboard.</li>
+<li><b>Produce forecasts from the saved models (optional):</b> double-click <code>3_run_forecast.bat</code>. It loads the trained LightGBM-median and PatchTST models, rebuilds the C4a forecasts for the test period and checks they match the saved, frozen forecasts. Output: <code>results\forecast_run\</code>. Takes a few minutes; <b>no retraining</b>.</li>
+<li><b>Full verification (optional):</b> double-click <code>4_verify.bat</code> – loads every saved model, checks all forecasts and notebooks, compares every delivered project file against <code>CHECKSUMS.sha256</code>, renders all 7 dashboard pages and runs the 36 unit tests. Result in <code>verify_report.txt</code>.</li>
+<li><b>Final notebook (optional):</b> double-click <code>5_open_notebook.bat</code>. Jupyter opens the final master notebook in your browser; use <b>Run → Run All Cells</b> (about 5–10 minutes on 2 cores). Keep the black window open while you work.</li>
+</ol>
+<div class="note"><b>"Windows protected your PC" (SmartScreen)?</b> The .bat files are plain text scripts you can open in Notepad to inspect. Click <b>More info → Run anyway</b>, or unblock the ZIP before extracting as in step 1. If your antivirus quarantines a file inside <code>python\</code>, restore it and re-run <code>1_setup.bat</code>.</div>
+
+<h2>3. Results at a glance (actual saved results)</h2>
+<div class="tablewrap"><table>
+<tr><th>Model</th><th>Role</th><th>Key numbers</th></tr>
+<tr><td><b>C4a</b></td><td><span class="ok">SELECTED</span> for the <b>store × category weekly WAPE</b> objective (Phase 22, retained in Phase 23)</td><td>Validation fold 3: WAPE 0.4028, MAE 2.918, RMSE 3.786, MASE 0.779, bias −0.042. Pooled validation folds 2–3: WAPE 0.3985.</td></tr>
+<tr><td><b>ENS21</b></td><td><b>Recommended</b> for aggregated store / category / chain planning (nearly unbiased)</td><td>Test set B (reused): WAPE 0.4176, bias +0.0006. Validation fold 3: WAPE 0.4047.</td></tr>
+<tr><td><b>M2-L1</b></td><td>LightGBM-median – comparison model with the lowest validation RMSE and absolute bias</td><td>Validation fold 3: RMSE 3.7755, bias −0.0062, WAPE 0.4053.</td></tr>
+<tr><td><b>D3</b></td><td><span class="bad">REJECTED</span> candidate (did not meet the frozen D35 rules)</td><td>Validation fold 3: WAPE 0.4027 – not adopted.</td></tr>
+</table></div>
+<ul>
+<li><b>Validation results</b> (folds over weeks 90–125) are the basis of every decision.</li>
+<li><b>Test set B</b> (weeks 126–156) was scored in Phases 15–21 and has been <b>reused</b>; its numbers are shown only as documentation and are labelled “previously reused”, never as independent evidence. C4a's test-period forecasts are stored <b>unscored</b>; nothing in this package reads or scores weeks 126–156 for tuning.</li>
+<li>The figure 60.15 = 100 × (1 − 0.3985) is a <b>descriptive WAPE-based score, not standard forecasting accuracy</b>.</li>
+<li>Proposed model M6 (MSTL-TFT-ETS) was designed as such; as executed it ran as a TFT. The base paper model is M5 (STL-DCSInformer-ETS). See the methodology PDF for “designed vs as executed”.</li>
+</ul>
+
+<h2>4. The dashboard (7 pages)</h2>
+<p>1 Executive Overview · 2 Sales Analysis · 3 Forecast Analysis · 4 Store × Category Analysis · 5 Demand and Zero Sales · 6 Model Comparison · 7 Demand Classification. Every figure is read from saved project outputs (<code>PowerBI_Data_Package\data</code> and <code>results\tables</code>).</p>
+<img src="docs/dashboard_screenshots/page1_executive_overview.png" alt="Dashboard page 1, Executive Overview">
+<p><small>Screenshot of the actual Streamlit dashboard (taken in the build environment). More in <code>docs\dashboard_screenshots\</code>.</small></p>
+
+<h2>5. Power BI</h2>
+<p>The folder <code>PowerBI_Data_Package\</code> contains 26 CSV tables, the Power Query (M) code, the DAX measures, a 7-page build guide (<code>PowerBI_Build_Guide.pdf</code>) and preview images. <b>There is no .pbix file</b>: Power BI Desktop was not available in the build environment and a fake file was not produced. Building the report in Power BI Desktop takes about 30–60 minutes by following the guide. The preview images are rendered with Python from the same CSVs; they are not Power BI screenshots.</p>
+
+<h2>6. Troubleshooting</h2>
+<div class="tablewrap"><table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>Setup says <i>SETUP FAILED</i></td><td>Open <code>setup_report.txt</code> – each line shows OK or FAIL with the reason. Most failures are an incomplete extraction: delete the folder and extract the ZIP again to <code>C:\FMCG</code>.</td></tr>
+<tr><td>Library check fails</td><td>Setup automatically tries to repair the libraries from PyPI – <b>this repair needs internet</b>. Without internet, re-extract the ZIP instead.</td></tr>
+<tr><td>Folder <code>python\</code> missing</td><td>Setup falls back to a Python 3.13 installed on your PC (from python.org, “Add python.exe to PATH” ticked), creates <code>.venv</code> and installs the pinned libraries from <code>requirements-windows.txt</code> – <b>internet required, 10–30 minutes</b>.</td></tr>
+<tr><td>Browser shows “site can’t be reached”</td><td>Wait 30 seconds and refresh <code>http://localhost:8501</code>; the first start is slower. Make sure the black window is still open.</td></tr>
+<tr><td>Port 8501 already in use</td><td>Close other dashboard windows, or restart the PC.</td></tr>
+<tr><td>Path too long / file not found inside <code>python\</code></td><td>Extract to a shorter folder, e.g. <code>C:\FMCG</code>.</td></tr>
+<tr><td>Low memory</td><td>Run one thing at a time (dashboard, notebook or Power BI) and close browser tabs.</td></tr>
+<tr><td>Raw-data checksum fails</td><td>A file in <code>data\raw</code> was opened and saved (e.g. by Excel). Restore it from the ZIP; never save raw CSVs.</td></tr>
+</table></div>
+
+<h2>7. Where things are</h2>
+<div class="tablewrap"><table>
+<tr><th>Folder</th><th>Contents</th></tr>
+<tr><td><code>windows\</code></td><td>The double-click launchers 1–5</td></tr>
+<tr><td><code>app\</code></td><td>Dashboard, setup/verify/forecast scripts, environment settings</td></tr>
+<tr><td><code>python\</code></td><td>Bundled Python 3.13 with all pinned libraries (no installation needed)</td></tr>
+<tr><td><code>src\</code>, <code>configs\</code>, <code>tests\</code>, <code>scripts\</code></td><td>All project source code, frozen configuration, unit tests, executed training queues</td></tr>
+<tr><td><code>data\</code></td><td>14 raw CSVs (unchanged, checksummed), interim, processed and feature data</td></tr>
+<tr><td><code>models\</code></td><td>Trained models (PyTorch final/best weights, LightGBM model files)</td></tr>
+<tr><td><code>outputs\</code></td><td>All phase outputs: forecasts, metrics, statistics, figures, Phase 19–23 results</td></tr>
+<tr><td><code>results\</code></td><td>Final comparison tables, selection files, and your forecast runs</td></tr>
+<tr><td><code>notebooks\</code></td><td>Phase notebooks and <code>individual_models\</code> (17 per-model notebooks)</td></tr>
+<tr><td><code>integration_final\</code></td><td>Final master notebook, thesis, PDFs, Excel files, confusion matrices, figures</td></tr>
+<tr><td><code>reports\</code></td><td>Phase reports and the deviations log D12–D35</td></tr>
+<tr><td><code>PowerBI_Data_Package\</code></td><td>Power BI data, M code, DAX, build guide</td></tr>
+<tr><td><code>presentation\</code></td><td>Final slide deck (.pptx with speaker notes, and PDF)</td></tr>
+<tr><td><code>FINAL_SUBMISSION\</code></td><td>Copy of the final submission documents (thesis, PDFs, Excel, notebook)</td></tr>
+</table></div>
+<p>More detail:</p>
+<ul>
+<li><code>README.md</code> — overview;</li>
+<li><code>DELIVERY_README.md</code> — what is included, what was tested and how;</li>
+<li><code>DASHBOARD_README.md</code> — the dashboard pages;</li>
+<li><code>PRESENTER_GUIDE.md</code> and <code>presentation\FMCG_Sales_Forecasting_Final_Presentation.pptx</code> — for the viva or final presentation;</li>
+<li><code>reports\FINAL_PROJECT_REPORT.md</code> — results, limitations and open checks.</li>
+</ul>
+
+<h2>8. How this package was tested – please read</h2>
+<div class="note">A native Windows PC was <b>not available</b> in the build environment. The package was tested by running the <b>actual Windows</b> Python, libraries and .bat files under <b>Wine 9.0</b> (a Windows compatibility layer on Linux), reporting Windows 10. Under Wine, <code>1_setup</code>, <code>3_run_forecast</code> and <code>4_verify</code> passed all checks, and <code>2_run_dashboard</code> and <code>5_open_notebook</code> started their servers and answered in the browser. This is strong evidence but not identical to a real Windows 10/11 laptop; if anything fails there, <code>setup_report.txt</code> says exactly what.</div>
+</main>
+</body>
+</html>

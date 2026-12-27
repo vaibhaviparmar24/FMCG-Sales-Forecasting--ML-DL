@@ -1,0 +1,10 @@
+FMCG setup check 2026-11-15 18:43 on Windows-10-10.0.19045-SP0
+[ OK ] Python - Python 3.13.18 (bundled: C:\Users\Vaibhavi\Desktop\Pro\New folder\FMCG_Sales_Forecasting_Ready_To_Run\fmcg_sales_forecasting\python\python.exe)  (0.0s)
+[ OK ] Pinned library versions - 166 pinned packages at the exact versions  (0.2s)
+[ OK ] Library imports - 21 key libraries import  (8.2s)
+[ OK ] PyTorch (CPU) - PyTorch 2.15.0+cpu CPU forward pass, threads=2, CUDA used: no  (0.1s)
+[ OK ] LightGBM - LightGBM 4.7.0 training smoke test  (0.0s)
+[ OK ] Computer resources - 8 logical CPUs, 7.7 GB RAM, 242.2 GB free disk, folder path length 99  (0.0s)
+[ OK ] Project files - 12 key project files present  (0.0s)
+[ OK ] Approved checksums (Phase 5-8 results, methodology, 14 raw files) - approved 82 + 33 files, methodology, raw 14: OK  (0.7s)
+[ OK ] Saved-results smoke test - C4a fold-3 validation WAPE recomputed from saved forecasts = 0.4028 (matches the frozen value)  (3.9s)

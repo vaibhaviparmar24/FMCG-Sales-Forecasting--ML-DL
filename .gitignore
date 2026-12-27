@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+lightning_logs/
+data/decomposition_cache/*
+!data/decomposition_cache/README.md
+models/checkpoints/*
+!models/checkpoints/README.md
